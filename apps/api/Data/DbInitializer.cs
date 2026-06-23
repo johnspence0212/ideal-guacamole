@@ -8,7 +8,10 @@ public static class DbInitializer
 {
     public static async Task InitializeAsync(AppDbContext context, IConfiguration configuration)
     {
-        await context.Database.MigrateAsync();
+        if (configuration.GetValue<bool>("Database:SkipMigration"))
+            await context.Database.EnsureCreatedAsync();
+        else
+            await context.Database.MigrateAsync();
 
         if (await context.Users.AnyAsync())
         {

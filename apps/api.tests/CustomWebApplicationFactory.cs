@@ -15,6 +15,9 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+        builder.UseSetting("Database:Provider", "Sqlite");
+        builder.UseSetting("Database:ConnectionString", "DataSource=:memory:");
+        builder.UseSetting("Database:SkipMigration", "true");
 
         builder.ConfigureServices(services =>
         {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar, CheckSquare, Home, Inbox, LogOut, Search, Settings } from 'lucide-vue-next'
+import { ClipboardList, History, Home, LayoutTemplate, LogOut, Settings } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import {
@@ -22,10 +22,9 @@ const { isMobile, setOpen, setOpenMobile } = useSidebar()
 
 const items = [
   { title: 'Home', url: '/', icon: Home },
-  { title: 'Tasks', url: '/tasks', icon: CheckSquare },
-  { title: 'Inbox', url: '/inbox', icon: Inbox },
-  { title: 'Calendar', url: '/calendar', icon: Calendar },
-  { title: 'Search', url: '/search', icon: Search },
+  { title: 'Plans', url: '/plans', icon: ClipboardList },
+  { title: 'Templates', url: '/templates', icon: LayoutTemplate },
+  { title: 'History', url: '/history', icon: History },
   { title: 'Settings', url: '/settings', icon: Settings }
 ]
 

@@ -4,16 +4,17 @@ import { Separator } from '@/components/ui/separator'
 import AppSidebar from './components/AppSidebar.vue'
 import { useRoute } from 'vue-router'
 import { computed } from 'vue'
-import { Calendar, CheckSquare, Home, Inbox, Search, Settings } from 'lucide-vue-next'
+import { ClipboardList, Dumbbell, History, Home, LayoutTemplate, Settings } from 'lucide-vue-next'
 
 const route = useRoute()
 
 const routeInfo: Record<string, { label: string; icon: typeof Home }> = {
   home: { label: 'Home', icon: Home },
-  tasks: { label: 'Tasks', icon: CheckSquare },
-  inbox: { label: 'Inbox', icon: Inbox },
-  calendar: { label: 'Calendar', icon: Calendar },
-  search: { label: 'Search', icon: Search },
+  plans: { label: 'Plans', icon: ClipboardList },
+  templates: { label: 'Templates', icon: LayoutTemplate },
+  'workout-run': { label: 'Workout', icon: Dumbbell },
+  history: { label: 'History', icon: History },
+  tasks: { label: 'Tasks', icon: Home },
   settings: { label: 'Settings', icon: Settings }
 }
 

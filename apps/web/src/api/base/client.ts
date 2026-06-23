@@ -76,14 +76,14 @@ export const httpClient = {
         error instanceof ApiError ? error : new ApiError(String(error))
     }),
 
-  put: <B = unknown>(url: string, data: B): Effect.Effect<void, ApiError> =>
+  put: <T = void, B = unknown>(url: string, data: B): Effect.Effect<T, ApiError> =>
     Effect.tryPromise({
       try: () =>
         fetch(`${BASE_URL}${url}`, {
           method: 'PUT',
           headers: authHeaders(),
           body: JSON.stringify(data)
-        }).then(handleResponse<void>),
+        }).then(handleResponse<T>),
       catch: (error) =>
         error instanceof ApiError ? error : new ApiError(String(error))
     }),

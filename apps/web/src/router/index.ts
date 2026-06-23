@@ -2,11 +2,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import HomeView from '@/views/HomeView.vue'
 import HomeDetailsView from '@/views/HomeDetailsView.vue'
-import InboxView from '@/views/InboxView.vue'
-import CalendarView from '@/views/CalendarView.vue'
-import SearchView from '@/views/SearchView.vue'
 import SettingsView from '@/views/SettingsView.vue'
 import TasksView from '@/views/TasksView.vue'
+import WorkoutPlansView from '@/views/WorkoutPlansView.vue'
+import WorkoutTemplatesView from '@/views/WorkoutTemplatesView.vue'
+import WorkoutRunView from '@/views/WorkoutRunView.vue'
+import WorkoutHistoryView from '@/views/WorkoutHistoryView.vue'
 import LoginView from '@/views/LoginView.vue'
 import RegisterView from '@/views/RegisterView.vue'
 
@@ -38,6 +39,38 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
+      path: '/plans',
+      name: 'plans',
+      component: WorkoutPlansView,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/templates',
+      name: 'templates',
+      component: WorkoutTemplatesView,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/sessions/run/:id',
+      name: 'workout-run',
+      component: WorkoutRunView,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/history',
+      name: 'history',
+      component: WorkoutHistoryView,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/workouts',
+      redirect: '/plans'
+    },
+    {
+      path: '/workouts/history',
+      redirect: '/history'
+    },
+    {
       path: '/home/details',
       name: 'home-details',
       component: HomeDetailsView,
@@ -48,24 +81,6 @@ const router = createRouter({
           { label: 'Details', path: '/home/details' }
         ]
       }
-    },
-    {
-      path: '/inbox',
-      name: 'inbox',
-      component: InboxView,
-      meta: { requiresAuth: true }
-    },
-    {
-      path: '/calendar',
-      name: 'calendar',
-      component: CalendarView,
-      meta: { requiresAuth: true }
-    },
-    {
-      path: '/search',
-      name: 'search',
-      component: SearchView,
-      meta: { requiresAuth: true }
     },
     {
       path: '/settings',

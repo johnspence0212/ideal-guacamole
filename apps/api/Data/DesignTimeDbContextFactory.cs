@@ -12,13 +12,27 @@ public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
             .SetBasePath(Path.Combine(Directory.GetCurrentDirectory()))
             .AddJsonFile("appsettings.json")
             .AddJsonFile("appsettings.Development.json", optional: true)
+            .AddEnvironmentVariables()
             .Build();
 
+        var provider = configuration.GetSection("Database")["Provider"] ?? "Sqlite";
         var connectionString = configuration.GetSection("Database")["ConnectionString"]
             ?? "Data Source=app.db";
 
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-        optionsBuilder.UseSqlite(connectionString);
+
+        switch (provider.ToLowerInvariant())
+        {
+            case "postgresql":
+                optionsBuilder.UseNpgsql(connectionString);
+                break;
+            case "sqlserver":
+                optionsBuilder.UseSqlServer(connectionString);
+                break;
+            default:
+                optionsBuilder.UseSqlite(connectionString);
+                break;
+        }
 
         return new AppDbContext(optionsBuilder.Options);
     }
